@@ -1,0 +1,436 @@
+
+body {
+  margin: 0;
+  padding: 10px;
+  background-color: #c0c0c0;
+  font-family: "MS Sans Serif", Arial, sans-serif;
+  color: #000;
+}
+
+.retro-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: #ececec;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  padding: 4px;
+  box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+}
+
+/* Bare de ferestre meniuri */
+.window-bar {
+  background: linear-gradient(90deg, #758eff, #7ea7ff); 
+  color: white;
+  padding: 5px 10px;
+  font-weight: bold;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top-left-radius: 4px;
+  border-top-right-radius: 4px;
+
+
+}
+
+.bottom-status-bar {
+  margin-top: 10px;
+  font-size: 11px;
+  font-weight: normal;
+  background: linear-gradient(90deg, #ff7eb3, #ff758c);
+}
+
+.window-buttons {
+  display: flex;
+  flex-direction: row; /* Forțează așezarea pe orizontală */
+  align-items: center;
+  gap: 2px; /* Spațiu mic între butoane */
+}
+
+.window-buttons button {
+  background: #c0c0c0;
+  border: 1px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  width: 18px;
+  height: 18px;
+  font-size: 10px;
+  cursor: pointer;
+  
+  /* Centrarea simbolului în interiorul fiecărui buton */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+}
+.retro-menu {
+  background-color: #c0c0c0;
+  border-bottom: 1px solid #808080;
+  padding: 4px 8px;
+  font-size: 12px;
+  display: flex;
+  gap: 15px;
+}
+
+.retro-menu a {
+  color: #000;
+  text-decoration: none;
+}
+
+.retro-menu a:hover {
+  text-decoration: underline;
+}
+
+.float-right {
+  margin-left: auto;
+  color: #404040;
+}
+
+/* Grid Principal */
+.main-grid {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+}
+
+.left-column {
+  width: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.right-column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* Casete și ferestre */
+.retro-box {
+  background: #fff;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  padding: 10px;
+}
+
+.retro-window {
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  background: #c0c0c0;
+}
+
+.window-content {
+  background: #fff;
+  border: 1px solid #808080;
+  padding: 12px;
+  margin: 2px;
+}
+
+/* Profil */
+.profile-box {
+  text-align: center;
+}
+
+.avatar-frame {
+  width: 120px;
+  height: 140px;
+  border: 2px solid #808080;
+  margin: 0 auto 8px auto;
+  padding: 4px;
+  background: #dfdfdf;
+}
+
+.avatar-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-name {
+  font-weight: bold;
+  color: #d81b60;
+  font-size: 14px;
+}
+
+.profile-date {
+  font-size: 10px;
+  color: #666;
+  margin-top: 4px;
+}
+/* Player Muzical - Stil Retro Blue & Green */
+.music-player {
+  background: #1e293b; /* Un albastru închis / bleumarin foarte fin */
+  color: #38bdf8; /* Text bleu neon */
+  font-family: monospace;
+  border: 2px solid;
+  border-color: #60a5fa #1e3a8a #1e3a8a #60a5fa;
+  padding: 10px;
+  border-radius: 4px;
+}
+
+.music-player .window-bar {
+  background: linear-gradient(90deg, #1d4ed8, #3b82f6); /* Bară albastră clasică */
+}
+
+.player-title {
+  font-size: 11px;
+  margin-bottom: 4px;
+  color: #93c5fd;
+}
+
+.song-playing-name {
+  font-size: 12px;
+  font-weight: bold;
+  margin-bottom: 8px;
+  color: #ffffff;
+}
+
+/* Egalizator în tonuri de bleu */
+.equalizer-bars {
+  display: flex;
+  gap: 3px;
+  height: 15px;
+  align-items: flex-end;
+  margin-bottom: 10px;
+}
+
+.equalizer-bars span {
+  flex: 1;
+  background: #38bdf8;
+  animation: bounce 0.8s infinite alternate;
+}
+
+.equalizer-bars span:nth-child(2) { background: #7dd3fc; animation-delay: 0.2s; }
+.equalizer-bars span:nth-child(3) { background: #bae6fd; animation-delay: 0.4s; }
+.equalizer-bars span:nth-child(4) { background: #e0f2fe; animation-delay: 0.1s; }
+
+@keyframes bounce {
+  to { height: 100%; }
+}
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  margin-bottom: 10px;
+}
+
+.player-controls button {
+  background: #3b82f6;
+  color: #ffffff;
+  border: 1px solid #1e40af;
+  cursor: pointer;
+  padding: 2px 8px;
+  border-radius: 3px;
+}
+
+.player-controls button:hover {
+  background: #2563eb;
+}
+
+.playlist-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: 11px;
+}
+
+.playlist-list li {
+  padding: 2px 4px;
+  cursor: pointer;
+  color: #94a3b8;
+}
+
+.playlist-list li.active-song {
+  background: #38bdf8;
+  color: #0f172a;
+  font-weight: bold;
+}
+
+/* Hero Content */
+.hero-content {
+  text-align: center;
+}
+
+.pixel-title {
+  font-size: 24px;
+  color: #333;
+  margin: 0 0 5px 0;
+  font-family: monospace;
+}
+
+.subtitle {
+  font-size: 18px;
+  color: #d81b60;
+  margin: 0 0 8px 0;
+}
+
+.korean-text {
+  font-size: 11px;
+  color: #666;
+  margin-bottom: 15px;
+}
+
+.countdown-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.countdown-box {
+  background: #2b2c4d;
+  color: #fff;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-family: monospace;
+}
+
+.countdown-box small {
+  display: block;
+  font-size: 9px;
+  color: #b2dfdb;
+}
+
+/* Banner Box */
+.retro-banner-box {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  background: #fff;
+  padding: 4px;
+}
+
+.banner-inner {
+  position: relative;
+  height: 180px;
+  overflow: hidden;
+  border: 1px solid #808080;
+}
+
+.banner-inner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.banner-overlay-text {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  color: white;
+  text-shadow: 1px 1px 2px black;
+}
+
+.banner-overlay-text h3 {
+  margin: 0;
+  font-size: 16px;
+}
+
+.banner-overlay-text p {
+  margin: 0;
+  font-size: 11px;
+}
+
+/* Bottom widgets grid */
+.bottom-widgets-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.widget-desc {
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.cake-emoji {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.retro-btn {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  padding: 4px 12px;
+  font-size: 12px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.retro-btn:active {
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
+.pink-btn {
+  background-color: #ffc0cb;
+}
+
+.green-btn {
+  background-color: #c8e6c9;
+}
+
+.grey-btn {
+  background-color: #e0e0e0;
+}
+
+/* Progress bar */
+.progress-bar-container {
+  background: #fff;
+  border: 1px inset #808080;
+  height: 14px;
+  margin-bottom: 10px;
+  padding: 1px;
+}
+
+.progress-fill {
+  background: #ff4081;
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.action-buttons-row {
+  display: flex;
+  gap: 5px;
+}
+
+/* Guestbook */
+.wish-form {
+  margin-bottom: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.retro-input-name, .retro-input-text {
+  border: 1px inset #808080;
+  padding: 4px 8px;
+  font-size: 12px;
+  background: #fff;
+}
+
+.wish-input-row {
+  display: flex;
+  gap: 5px;
+}
+
+.retro-input-text {
+  flex: 1;
+}
+
+.wishes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.wish-bubble {
+  background: #fdfdfd;
+  border: 1px dashed #808080;
+  padding: 6px 10px;
+  font-size: 12px;
+}
