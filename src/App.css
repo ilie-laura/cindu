@@ -1,50 +1,63 @@
+/* ============================================
+   RETRO WINDOWS 95/98 AESTHETIC
+   Palette: Beige, Cream, Sepia, Navy
+   ============================================ */
 
-body {
-  margin: 0;
-  padding: 10px;
-  background-color: #c0c0c0;
-  font-family: "MS Sans Serif", Arial, sans-serif;
-  color: #000;
-}
+/* Import retro fonts */
+@import url('https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&family=Courier+Prime:wght@400;700&display=swap');
 
+/* === RESET & BASE === */
 .retro-container {
-  max-width: 1000px;
+  max-width: 1100px;
   margin: 0 auto;
-  background-color: #ececec;
-  border: 2px solid;
+  background-color: #c0c0c0;
+  border: 3px solid;
   border-color: #ffffff #808080 #808080 #ffffff;
   padding: 4px;
-  box-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+  box-shadow: 4px 4px 0px rgba(0,0,0,0.4);
+  position: relative;
 }
 
-/* Bare de ferestre meniuri */
+/* === TITLE BAR (WIN95 STYLE) === */
 .window-bar {
-  background: linear-gradient(90deg, #758eff, #7ea7ff); 
+  background: linear-gradient(90deg, #000080, #1084d0);
   color: white;
-  padding: 5px 10px;
+  padding: 4px 6px;
   font-weight: bold;
   font-size: 13px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  border-top-left-radius: 4px;
-  border-top-right-radius: 4px;
+  border-top-left-radius: 0px;
+  border-top-right-radius: 0px;
+  letter-spacing: 0.3px;
+  min-height: 24px;
+}
 
+.window-bar.top-bar {
+  background: linear-gradient(90deg, #000080, #1084d0);
+}
 
+.window-bar.cream-bar {
+  background: linear-gradient(90deg, #e8dcc4, #f0e6d0);
+  color: #2c2c2c;
 }
 
 .bottom-status-bar {
-  margin-top: 10px;
+  margin-top: 8px;
   font-size: 11px;
   font-weight: normal;
-  background: linear-gradient(90deg, #ff7eb3, #ff758c);
+  background: linear-gradient(90deg, #c0c0c0, #d4d0c8);
+  color: #404040;
+  border: 1px inset #808080;
+  padding: 3px 8px;
 }
 
 .window-buttons {
   display: flex;
-  flex-direction: row; /* Forțează așezarea pe orizontală */
+  flex-direction: row;
   align-items: center;
-  gap: 2px; /* Spațiu mic între butoane */
+  gap: 3px;
 }
 
 .window-buttons button {
@@ -53,92 +66,109 @@ body {
   border-color: #ffffff #404040 #404040 #ffffff;
   width: 18px;
   height: 18px;
-  font-size: 10px;
-  cursor: pointer;
-  
-  /* Centrarea simbolului în interiorul fiecărui buton */
+  font-size: 9px;
+  cursor: url('/cursor-avion.svg') 16 16, pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0;
   line-height: 1;
+  font-family: "MS Sans Serif", sans-serif;
+  font-weight: bold;
+  color: #000;
 }
+
+.window-buttons button:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+  padding: 1px 0 0 1px;
+}
+
+/* === MENU BAR === */
 .retro-menu {
-  background-color: #c0c0c0;
+  background: linear-gradient(180deg, #ffffff, #ececec);
   border-bottom: 1px solid #808080;
-  padding: 4px 8px;
+  padding: 3px 8px;
   font-size: 12px;
   display: flex;
-  gap: 15px;
+  gap: 18px;
+  align-items: center;
 }
 
 .retro-menu a {
   color: #000;
   text-decoration: none;
+  font-weight: normal;
 }
 
 .retro-menu a:hover {
   text-decoration: underline;
+  background-color: #000080;
+  color: white;
 }
 
-.float-right {
-  margin-left: auto;
-  color: #404040;
-}
-
-/* Grid Principal */
+/* === MAIN LAYOUT === */
 .main-grid {
   display: flex;
-  gap: 10px;
-  padding: 10px;
+  gap: 8px;
+  padding: 8px;
 }
 
 .left-column {
-  width: 260px;
+  width: 240px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+  flex-shrink: 0;
 }
 
 .right-column {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
-/* Casete și ferestre */
-.retro-box {
-  background: #fff;
-  border: 2px solid;
-  border-color: #808080 #ffffff #ffffff #808080;
-  padding: 10px;
-}
-
+/* === RETRO WINDOW FRAME === */
 .retro-window {
   border: 2px solid;
   border-color: #ffffff #808080 #808080 #ffffff;
   background: #c0c0c0;
 }
 
+.retro-window.inset-window {
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+}
+
 .window-content {
-  background: #fff;
+  background: #fff8e7;
   border: 1px solid #808080;
   padding: 12px;
   margin: 2px;
+  font-family: "Courier Prime", "MS Sans Serif", monospace;
 }
 
-/* Profil */
+.window-content.cream-bg {
+  background: #f5f0e1;
+}
+
+.window-content.beige-bg {
+  background: #ece4d0;
+}
+
+/* === PROFILE BOX === */
 .profile-box {
   text-align: center;
+  background: #fff8e7;
 }
 
 .avatar-frame {
   width: 120px;
   height: 140px;
-  border: 2px solid #808080;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
   margin: 0 auto 8px auto;
-  padding: 4px;
+  padding: 3px;
   background: #dfdfdf;
 }
 
@@ -150,34 +180,37 @@ body {
 
 .profile-name {
   font-weight: bold;
-  color: #d81b60;
-  font-size: 14px;
+  color: #000080;
+  font-size: 16px;
+  font-family: "Courier Prime", monospace;
 }
 
 .profile-date {
   font-size: 10px;
-  color: #666;
+  color: #404040;
   margin-top: 4px;
 }
-/* Player Muzical - Stil Retro Blue & Green */
+
+/* === MIXTAPE / MUSIC PLAYER === */
 .music-player {
-  background: #1e293b; /* Un albastru închis / bleumarin foarte fin */
-  color: #38bdf8; /* Text bleu neon */
-  font-family: monospace;
+  background: #1a1a2e;
+  color: #e8dcc4;
+  font-family: "Courier Prime", monospace;
   border: 2px solid;
-  border-color: #60a5fa #1e3a8a #1e3a8a #60a5fa;
-  padding: 10px;
-  border-radius: 4px;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  padding: 8px;
 }
 
 .music-player .window-bar {
-  background: linear-gradient(90deg, #1d4ed8, #3b82f6); /* Bară albastră clasică */
+  background: linear-gradient(90deg, #000080, #1084d0);
+  font-size: 11px;
 }
 
 .player-title {
-  font-size: 11px;
+  font-size: 10px;
   margin-bottom: 4px;
-  color: #93c5fd;
+  color: #c8b88a;
+  letter-spacing: 1px;
 }
 
 .song-playing-name {
@@ -187,24 +220,32 @@ body {
   color: #ffffff;
 }
 
-/* Egalizator în tonuri de bleu */
 .equalizer-bars {
   display: flex;
   gap: 3px;
-  height: 15px;
+  height: 18px;
   align-items: flex-end;
   margin-bottom: 10px;
 }
 
 .equalizer-bars span {
   flex: 1;
-  background: #38bdf8;
-  animation: bounce 0.8s infinite alternate;
+  background: #c8a86e;
+  animation: bounce 0.6s infinite alternate;
+  min-width: 4px;
 }
 
-.equalizer-bars span:nth-child(2) { background: #7dd3fc; animation-delay: 0.2s; }
-.equalizer-bars span:nth-child(3) { background: #bae6fd; animation-delay: 0.4s; }
-.equalizer-bars span:nth-child(4) { background: #e0f2fe; animation-delay: 0.1s; }
+.equalizer-bars span:nth-child(2) { background: #d4b87a; animation-delay: 0.15s; }
+.equalizer-bars span:nth-child(3) { background: #e0c896; animation-delay: 0.3s; }
+.equalizer-bars span:nth-child(4) { background: #f0d8b0; animation-delay: 0.1s; }
+.equalizer-bars span:nth-child(5) { background: #d4b87a; animation-delay: 0.25s; }
+.equalizer-bars span:nth-child(6) { background: #c8a86e; animation-delay: 0.4s; }
+.equalizer-bars span:nth-child(7) { background: #b89860; animation-delay: 0.2s; }
+
+.equalizer-bars.paused span {
+  animation-play-state: paused;
+  height: 4px;
+}
 
 @keyframes bounce {
   to { height: 100%; }
@@ -213,21 +254,24 @@ body {
 .player-controls {
   display: flex;
   justify-content: center;
-  gap: 5px;
+  gap: 6px;
   margin-bottom: 10px;
 }
 
 .player-controls button {
-  background: #3b82f6;
-  color: #ffffff;
-  border: 1px solid #1e40af;
-  cursor: pointer;
-  padding: 2px 8px;
-  border-radius: 3px;
+  background: #c0c0c0;
+  color: #000;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  cursor: url('/cursor-avion.svg') 16 16, pointer;
+  padding: 2px 10px;
+  font-size: 11px;
+  font-family: "MS Sans Serif", sans-serif;
+  font-weight: bold;
 }
 
-.player-controls button:hover {
-  background: #2563eb;
+.player-controls button:active {
+  border-color: #404040 #ffffff #ffffff #404040;
 }
 
 .playlist-list {
@@ -239,38 +283,44 @@ body {
 
 .playlist-list li {
   padding: 2px 4px;
-  cursor: pointer;
-  color: #94a3b8;
+  cursor: url('/cursor-avion.svg') 16 16, pointer;
+  color: #c8b88a;
+  font-family: "Courier Prime", monospace;
 }
 
 .playlist-list li.active-song {
-  background: #38bdf8;
-  color: #0f172a;
+  background: #c8a86e;
+  color: #1a1a2e;
   font-weight: bold;
 }
 
-/* Hero Content */
+/* === HERO / HAPPY BIRTHDAY === */
 .hero-content {
   text-align: center;
+  background: #fff8e7;
 }
 
 .pixel-title {
-  font-size: 24px;
-  color: #333;
-  margin: 0 0 5px 0;
-  font-family: monospace;
+  font-size: 28px;
+  color: #2c2c2c;
+  margin: 0 0 8px 0;
+  font-family: 'VT323', 'Courier Prime', monospace;
+  letter-spacing: 3px;
+  text-transform: uppercase;
 }
 
 .subtitle {
-  font-size: 18px;
-  color: #d81b60;
-  margin: 0 0 8px 0;
+  font-size: 22px;
+  color: #000080;
+  margin: 0 0 6px 0;
+  font-family: 'VT323', monospace;
 }
 
 .korean-text {
   font-size: 11px;
-  color: #666;
+  color: #606060;
   margin-bottom: 15px;
+  font-family: "Courier Prime", monospace;
 }
 
 .countdown-container {
@@ -280,33 +330,40 @@ body {
 }
 
 .countdown-box {
-  background: #2b2c4d;
-  color: #fff;
-  padding: 6px 12px;
-  border-radius: 4px;
+  background: #2c2c2c;
+  color: #e8dcc4;
+  padding: 8px 14px;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
   font-weight: bold;
-  font-family: monospace;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  min-width: 60px;
+  text-align: center;
 }
 
 .countdown-box small {
   display: block;
-  font-size: 9px;
-  color: #b2dfdb;
+  font-size: 10px;
+  color: #c8a86e;
+  text-transform: uppercase;
+  letter-spacing: 1px;
 }
 
-/* Banner Box */
+/* === BANNER / GALLERY === */
 .retro-banner-box {
   border: 2px solid;
   border-color: #808080 #ffffff #ffffff #808080;
-  background: #fff;
+  background: #fff8e7;
   padding: 4px;
 }
 
 .banner-inner {
   position: relative;
-  height: 180px;
+  height: 160px;
   overflow: hidden;
   border: 1px solid #808080;
+  background: #2c2c2c;
 }
 
 .banner-inner img {
@@ -319,30 +376,40 @@ body {
   position: absolute;
   bottom: 10px;
   left: 10px;
-  color: white;
+  color: #e8dcc4;
   text-shadow: 1px 1px 2px black;
+  font-family: 'VT323', monospace;
 }
 
 .banner-overlay-text h3 {
   margin: 0;
-  font-size: 16px;
+  font-size: 18px;
+  letter-spacing: 2px;
 }
 
 .banner-overlay-text p {
   margin: 0;
   font-size: 11px;
+  letter-spacing: 1px;
 }
 
-/* Bottom widgets grid */
+/* === BOTTOM WIDGETS GRID === */
 .bottom-widgets-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 8px;
+}
+
+.bottom-row-triple {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
 }
 
 .widget-desc {
   font-size: 12px;
   margin-bottom: 10px;
+  font-family: "Courier Prime", monospace;
 }
 
 .cake-emoji {
@@ -350,18 +417,22 @@ body {
   margin-bottom: 5px;
 }
 
+/* === RETRO BUTTONS === */
 .retro-btn {
   background: #c0c0c0;
   border: 2px solid;
   border-color: #ffffff #808080 #808080 #ffffff;
-  padding: 4px 12px;
+  padding: 4px 14px;
   font-size: 12px;
-  cursor: pointer;
+  cursor: url('/cursor-avion.svg') 16 16, pointer;
   font-weight: bold;
+  font-family: "MS Sans Serif", sans-serif;
+  color: #000;
 }
 
 .retro-btn:active {
   border-color: #808080 #ffffff #ffffff #808080;
+  transform: translate(1px, 1px);
 }
 
 .pink-btn {
@@ -376,27 +447,32 @@ body {
   background-color: #e0e0e0;
 }
 
-/* Progress bar */
+.blue-btn {
+  background-color: #add8e6;
+}
+
+/* === PROGRESS BAR === */
 .progress-bar-container {
   background: #fff;
   border: 1px inset #808080;
-  height: 14px;
+  height: 16px;
   margin-bottom: 10px;
   padding: 1px;
 }
 
 .progress-fill {
-  background: #ff4081;
+  background: #000080;
   height: 100%;
   transition: width 0.3s;
 }
 
 .action-buttons-row {
   display: flex;
-  gap: 5px;
+  gap: 6px;
+  flex-wrap: wrap;
 }
 
-/* Guestbook */
+/* === GUESTBOOK / WISHES === */
 .wish-form {
   margin-bottom: 15px;
   display: flex;
@@ -409,6 +485,7 @@ body {
   padding: 4px 8px;
   font-size: 12px;
   background: #fff;
+  font-family: "Courier Prime", monospace;
 }
 
 .wish-input-row {
@@ -433,4 +510,589 @@ body {
   border: 1px dashed #808080;
   padding: 6px 10px;
   font-size: 12px;
+  font-family: "Courier Prime", monospace;
+}
+
+/* === STICKY NOTE STYLES === */
+.sticky-note {
+  background: #fffacd;
+  padding: 12px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  border: 1px solid #d4c49a;
+  box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+  position: relative;
+}
+
+.sticky-note::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 20px;
+  background: repeating-linear-gradient(
+    90deg,
+    transparent,
+    transparent 18px,
+    #d4c49a 18px,
+    #d4c49a 20px
+  );
+}
+
+/* === PHOTO POLAROID STYLES === */
+.polaroid {
+  background: #fff8e7;
+  padding: 8px 8px 32px 8px;
+  box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+  transform: rotate(-2deg);
+  border: 1px solid #d4c49a;
+}
+
+.polaroid:nth-child(even) {
+  transform: rotate(1deg);
+}
+
+.polaroid img {
+  width: 100%;
+  height: 120px;
+  object-fit: cover;
+  border: 1px solid #808080;
+  display: block;
+}
+
+.polaroid-caption {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: #2c2c2c;
+  margin-top: 8px;
+  text-align: center;
+}
+
+/* === TYPEWRITER / JOURNAL === */
+.typewriter {
+  font-family: 'Courier Prime', monospace;
+  background: #fff8e7;
+  padding: 20px;
+  border: 2px solid;
+  border-color: #ffffff #808080 #808080 #ffffff;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.05);
+  line-height: 1.8;
+  font-size: 14px;
+  color: #2c2c2c;
+  position: relative;
+}
+
+.typewriter::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 23px,
+    #d4c49a 23px,
+    #d4c49a 24px
+  );
+  pointer-events: none;
+  opacity: 0.3;
+}
+
+/* === NOTEPAD GRID LINES === */
+.notepad {
+  background: #fff8e7;
+  border: 1px solid #808080;
+  padding: 10px;
+  position: relative;
+}
+
+.notepad::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 30px;
+  bottom: 0;
+  width: 1px;
+  background: #ff9999;
+}
+
+.notepad::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 27px,
+    #d4c49a 27px,
+    #d4c49a 28px
+  );
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* === CALCULATOR / SECRET CODE === */
+.calculator {
+  background: #2c2c2c;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  padding: 12px;
+  font-family: 'VT323', monospace;
+}
+
+.calc-display {
+  background: #9ea792;
+  color: #2c2c2c;
+  padding: 8px 12px;
+  font-size: 18px;
+  text-align: right;
+  margin-bottom: 10px;
+  border: 1px inset #808080;
+  min-height: 30px;
+  font-family: 'VT323', monospace;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.calc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.calc-btn {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  padding: 8px;
+  font-size: 16px;
+  font-family: 'VT323', monospace;
+  cursor: url('/cursor-avion.svg') 16 16, pointer;
+  color: #000;
+}
+
+.calc-btn:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+}
+
+.calc-btn.accent {
+  background: #d4c49a;
+}
+
+/* === NAVIGATION TABS === */
+.nav-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 6px 8px;
+  background: #c0c0c0;
+  border-bottom: 1px solid #808080;
+}
+
+.nav-tab {
+  background: #c0c0c0;
+  border: 2px solid;
+  border-color: #808080 #ffffff #ffffff #808080;
+  padding: 3px 12px;
+  font-size: 12px;
+  cursor: url('/cursor-avion.svg') 16 16, pointer;
+  font-family: "MS Sans Serif", sans-serif;
+  color: #000;
+}
+
+.nav-tab.active {
+  background: #fff8e7;
+  border-color: #ffffff #404040 #404040 #ffffff;
+  font-weight: bold;
+}
+
+.nav-tab:active {
+  border-color: #404040 #ffffff #ffffff #404040;
+}
+
+/* === UTILITY CLASSES === */
+.text-center {
+  text-align: center;
+}
+
+.mt-8 {
+  margin-top: 8px;
+}
+
+.mb-8 {
+  margin-bottom: 8px;
+}
+
+/* === STICKY NOTE HEADER === */
+.sticky-header {
+  background: #d4c49a;
+  padding: 6px 10px;
+  font-weight: bold;
+  font-size: 11px;
+  font-family: "MS Sans Serif", sans-serif;
+  color: #2c2c2c;
+  letter-spacing: 0.5px;
+}
+
+/* === ARCHIVE GRID === */
+.archive-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 20px;
+  background: #c0c0c0;
+}
+
+.archive-card {
+  text-align: center;
+}
+
+.archive-card .polaroid {
+  margin-bottom: 10px;
+}
+
+.archive-title {
+  font-family: 'Courier Prime', monospace;
+  font-size: 13px;
+  color: #2c2c2c;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  .main-grid {
+    flex-direction: column;
+  }
+  .left-column {
+    width: 100%;
+  }
+  .bottom-widgets-grid,
+  .bottom-row-triple,
+  .archive-grid {
+    grid-template-columns: 1fr;
+  }
+  .countdown-container {
+    flex-wrap: wrap;
+  }
+}
+
+/* === FALLING STARS OVERLAY === */
+.falling-stars-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.falling-star {
+  position: absolute;
+  top: -10vh;
+  animation-name: starFall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+  text-shadow: 0 0 8px rgba(240, 216, 120, 0.9), 0 0 16px rgba(255, 248, 231, 0.7);
+  user-select: none;
+}
+
+@keyframes starFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(0.8);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), 115vh, 0) rotate(360deg) scale(1.1);
+    opacity: 0;
+  }
+}
+
+/* === CONFETTI OVERLAY === */
+.confetti-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 9999;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -8vh;
+  border: 1px solid rgba(44, 44, 44, 0.25);
+  animation-name: confettiFall;
+  animation-timing-function: ease-in;
+  animation-fill-mode: forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(var(--drift, 20px), 112vh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+/* === DREAM CHAPTER INTERACTIVE STARS === */
+.chapter-star-btn {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  padding: 4px 6px;
+  font-size: 22px;
+  line-height: 1;
+  color: #6e634f;
+  opacity: 0.65;
+  cursor: url('/cursor-avion.svg') 16 16, pointer;
+  transition: transform 0.2s ease, color 0.2s ease, opacity 0.2s ease, text-shadow 0.2s ease;
+}
+
+.chapter-star-btn:hover {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.2);
+}
+
+.chapter-star-btn.lit {
+  color: #f0d878;
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1.25);
+  text-shadow: 0 0 8px rgba(240, 216, 120, 0.9), 0 0 14px rgba(255, 248, 231, 0.7);
+}
+
+.chapter-reset-btn {
+  background: transparent;
+  border: 1px solid #c8a86e;
+  color: #e8dcc4;
+  font-size: 11px;
+  padding: 0 5px;
+  cursor: url('/cursor-avion.svg') 16 16, pointer;
+  font-family: 'Courier Prime', monospace;
+}
+
+.chapter-reset-btn:hover {
+  background: #c8a86e;
+  color: #1a1a2e;
+}
+
+/* === INTERACTIVE CAKE === */
+.interactive-cake {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 4px auto 10px;
+}
+
+.cake-candles-row {
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  margin-bottom: -2px;
+  z-index: 1;
+}
+
+.cake-candle-btn {
+  background: transparent;
+  border: none;
+  padding: 0 2px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: url('/cursor-avion.svg') 16 16, pointer;
+  transition: transform 0.15s ease;
+}
+
+.cake-candle-btn:hover {
+  transform: translateY(-2px);
+}
+
+.candle-flame {
+  font-size: 14px;
+  line-height: 1;
+  min-height: 16px;
+  color: #808080;
+}
+
+.cake-candle-btn.lit .candle-flame {
+  animation: flameFlicker 0.55s infinite alternate;
+  filter: drop-shadow(0 0 4px rgba(240, 192, 64, 0.9));
+}
+
+@keyframes flameFlicker {
+  from { transform: scale(0.95) rotate(-3deg); }
+  to { transform: scale(1.08) rotate(3deg); }
+}
+
+.candle-stick {
+  width: 8px;
+  height: 20px;
+  background: repeating-linear-gradient(
+    -45deg,
+    #fff8e7,
+    #fff8e7 4px,
+    #ffc0cb 4px,
+    #ffc0cb 8px
+  );
+  border: 1px solid #808080;
+}
+
+.cake-candle-btn.lit .candle-stick {
+  background: repeating-linear-gradient(
+    -45deg,
+    #fff8e7,
+    #fff8e7 4px,
+    #f0c040 4px,
+    #f0c040 8px
+  );
+}
+
+.cake-frosting {
+  width: 112px;
+  height: 12px;
+  background: #ffc0cb;
+  border: 2px solid #2c2c2c;
+  border-bottom: none;
+  border-radius: 6px 6px 0 0;
+}
+
+.cake-body {
+  width: 112px;
+  height: 30px;
+  background: #f5e6c8;
+  border: 2px solid #2c2c2c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #c87b8a;
+  letter-spacing: 3px;
+}
+
+.cake-plate {
+  width: 132px;
+  height: 6px;
+  background: #c0c0c0;
+  border: 1px solid #404040;
+  margin-top: 1px;
+}
+
+/* === TXT POLAROID WALL COLLAGE === */
+.polaroid-wall {
+  background-color: #1f2233;
+  background-image:
+    radial-gradient(rgba(232, 220, 196, 0.14) 1px, transparent 1px),
+    linear-gradient(180deg, rgba(26, 26, 46, 0.92), rgba(44, 44, 44, 0.96));
+  background-size: 18px 18px, 100% 100%;
+  border: 2px inset #808080;
+  padding: 14px 16px 20px;
+}
+
+.polaroid-wall-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: 'VT323', monospace;
+  font-size: 15px;
+  letter-spacing: 1.5px;
+  color: #e8dcc4;
+  border-bottom: 1px dashed rgba(200, 168, 110, 0.5);
+  padding-bottom: 8px;
+  margin-bottom: 18px;
+}
+
+.polaroid-collage-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+  gap: 22px 18px;
+  padding: 6px 4px;
+}
+
+.wall-polaroid {
+  position: relative;
+  background: #fff8e7;
+  padding: 10px 10px 14px;
+  border: 1px solid #d4c49a;
+  box-shadow: 4px 6px 12px rgba(0, 0, 0, 0.45);
+  transform: rotate(var(--tilt, -2deg));
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.wall-polaroid:hover {
+  transform: rotate(0deg) scale(1.03);
+  box-shadow: 6px 10px 18px rgba(0, 0, 0, 0.55);
+  z-index: 2;
+}
+
+.washi-tape {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-2deg);
+  width: 56px;
+  height: 16px;
+  border-left: 1px dashed rgba(44, 44, 44, 0.2);
+  border-right: 1px dashed rgba(44, 44, 44, 0.2);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2);
+}
+
+.wall-polaroid-photo {
+  border: 1px solid #808080;
+  overflow: hidden;
+  background: #1a1a2e;
+  aspect-ratio: 3 / 2;
+}
+
+.polaroid-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.wall-polaroid-caption {
+  padding-top: 8px;
+  font-family: 'Courier Prime', monospace;
+  color: #2c2c2c;
+}
+
+.wall-polaroid-text {
+  margin: 0 0 8px;
+  font-size: 11px;
+  line-height: 1.45;
+  font-style: italic;
+}
+
+.wall-polaroid-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  color: #5c5346;
+  border-top: 1px dotted #d4c49a;
+  padding-top: 5px;
+  font-weight: bold;
+  letter-spacing: 0.4px;
 }
